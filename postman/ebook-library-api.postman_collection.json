@@ -1,0 +1,149 @@
+{
+  "info": {
+    "name": "Ebook Library API",
+    "description": "Postman collection for Api::EbooksController actions in the ebook-library backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "List Ebooks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/ebooks",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "ebooks"],
+          "query": [
+            {
+              "key": "file_type",
+              "value": "PDF",
+              "description": "Optional filter by file type (PDF or EPUB)."
+            },
+            {
+              "key": "sort",
+              "value": "title",
+              "description": "Optional sort by title or author."
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Ebooks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/ebooks/search?q=rails",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "ebooks", "search"],
+          "query": [
+            {
+              "key": "q",
+              "value": "rails",
+              "description": "Search query string."
+            },
+            {
+              "key": "file_type",
+              "value": "EPUB",
+              "description": "Optional filter by file type."
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Show Ebook",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/ebooks/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "ebooks", ":id"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Ebook",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "multipart/form-data"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "My Ebook Title",
+              "type": "text"
+            },
+            {
+              "key": "author",
+              "value": "Jane Doe",
+              "type": "text"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": "<path-to-ebook-file>"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/ebooks",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "ebooks"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Download Ebook",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/ebooks/:id/download",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "ebooks", ":id", "download"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Ebook",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/ebooks/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "ebooks", ":id"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+.DS_Store
+
+# Rails
+backend/.bundle/
+backend/log/*
+backend/tmp/*
+backend/storage/*.sqlite3
+backend/storage/*.sqlite3-*
+backend/storage/*
+!backend/storage/.keep
+
+# Flutter
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/build/
+mobile/coverage/
+mobile/.packages
+
+# Editors
+.idea/
+.vscode/

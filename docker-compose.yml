@@ -1,0 +1,10 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      RAILS_ENV: development
+      FRONTEND_ORIGIN: "*"
+    volumes:
+      - ./backend/storage:/app/storage
